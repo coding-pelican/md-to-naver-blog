@@ -129,4 +129,6 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -d '' assets < <(find release-assets -type f -print0 | sort -z)
-          gh release create "${GITHUB_REF_NAME}" "${assets[@]}" --generate-notes
+          gh release create "${GITHUB_REF_NAME}" "${assets[@]}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --generate-notes
